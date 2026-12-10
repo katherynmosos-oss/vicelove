@@ -6,7 +6,7 @@
 <title>VICE LOVE // Cristhian & Kathe</title>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
-:root{--bg:#090514;--card:rgba(24,14,48,0.88);--pink:#ff2a85;--cyan:#00f0ff;--orange:#ff8a00;--yellow:#ffe600;--green:#2ecc71;}
+:root{--bg:#090514;--card:rgba(24,14,48,0.9);--pink:#ff2a85;--cyan:#00f0ff;--orange:#ff8a00;--yellow:#ffe600;--green:#2ecc71;}
 *{box-sizing:border-box;}
 body{background:radial-gradient(circle at top right,#2b1055,#090514 70%);color:#fff;font-family:'Montserrat',sans-serif;margin:0;padding:16px;padding-bottom:90px;min-height:100vh;display:flex;flex-direction:column;align-items:center;}
 .hud{width:100%;max-width:440px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,rgba(255,42,133,0.2),rgba(0,240,255,0.15));border:1px solid rgba(255,42,133,0.5);border-radius:16px;padding:14px 18px;margin-bottom:16px;}
@@ -25,7 +25,7 @@ body{background:radial-gradient(circle at top right,#2b1055,#090514 70%);color:#
 .sec{width:100%;max-width:440px;display:none;}
 .sec.active{display:block;}
 .card{background:var(--card);border-left:5px solid var(--cyan);border-radius:14px;padding:16px;margin-bottom:14px;}
-.card.newq{border-left-color:var(--yellow);}
+.card.newq{border-left-color:var(--yellow);box-shadow:0 0 18px rgba(255,230,0,0.25);}
 .badge{display:inline-block;background:rgba(0,240,255,0.15);color:var(--cyan);font-size:0.65rem;font-weight:800;padding:3px 8px;border-radius:6px;margin-bottom:6px;}
 .badge.her{background:rgba(255,42,133,0.25);color:#ff7eb3;}
 .mtitle{font-family:'Anton',sans-serif;font-size:1.2rem;margin:0 0 4px;}
@@ -42,16 +42,55 @@ body{background:radial-gradient(circle at top right,#2b1055,#090514 70%);color:#
 </style>
 </head>
 <body>
-<div class="hud"><div class="player"><div class="avatar">🌴</div><div><div class="pname">CRISTHIAN // VIP</div><div class="stars">★ ★ ★ ★ ★ NIVEL NOVIO</div></div></div><div><div class="cash" id="cashDisplay">$500</div><div class="clabel">Fondos Vice</div></div></div>
-<div class="banner"><h2>CRISTHIAN & KATHE // VICE LOVE</h2><p>Completa misiones secundarias de Kathe. Cobra recompensas.</p></div>
-<div class="tabs"><button class="tbtn active" onclick="goTab('misiones',this)">📍 Misiones</button><button class="tbtn" onclick="goTab('tienda',this)">💎 Premios</button><button class="tbtn" onclick="goTab('crear',this)">📲 Enviar Misión</button></div>
+
+<div class="hud">
+  <div class="player">
+    <div class="avatar">🌴</div>
+    <div>
+      <div class="pname">CRISTHIAN // VIP</div>
+      <div class="stars">★ ★ ★ ★ ★ NIVEL NOVIO</div>
+    </div>
+  </div>
+  <div>
+    <div class="cash" id="cashDisplay">$500</div>
+    <div class="clabel">Fondos Vice</div>
+  </div>
+</div>
+
+<div class="banner">
+  <h2>CRISTHIAN & KATHE // VICE LOVE</h2>
+  <p>Completa misiones secundarias de Kathe. Cobra recompensas.</p>
+</div>
+
+<div class="tabs">
+  <button class="tbtn active" id="tabM" onclick="goTab('misiones','tabM')">📍 Misiones</button>
+  <button class="tbtn" id="tabT" onclick="goTab('tienda','tabT')">💎 Premios</button>
+  <button class="tbtn" id="tabC" onclick="goTab('crear','tabC')">📲 Enviar Misión</button>
+</div>
+
 <div id="misiones" class="sec active"></div>
 <div id="tienda" class="sec"></div>
+
 <div id="crear" class="sec">
-  <div class="box"><div class="badge her">PANEL DE CONTACTO // KATHE</div><h3 class="mtitle" style="margin-bottom:8px;">ENVIAR MISIÓN A CRISTHIAN</h3><p class="mdesc">Llena los datos y envíala por WhatsApp. Al abrir el link, le saltará la alerta de misión secundaria.</p><input type="text" id="newTitle" class="inp" placeholder="Título (Ej: Operación Helado)"><input type="text" id="newDesc" class="inp" placeholder="Descripción (Ej: Traer helado de chocolate)"><input type="number" id="newReward" class="inp" placeholder="Recompensa en $ (Ej: 250)"><button class="btn pink" style="width:100%;padding:14px;" onclick="sendMission()">📲 ENVIAR MISIÓN A CRISTHIAN</button></div>
-  <div class="box" style="border-color:var(--cyan);"><div class="badge">TU WHATSAPP (KATHE)</div><p class="mdesc">Pon tu número con 57 adelante (Ej: 573101234567) para recibir avisos cuando Cristhian canjee un premio:</p><input type="number" id="phoneInp" class="inp" placeholder="Ej: 573001234567"><button class="btn" style="width:100%;" onclick="savePhone()">💾 GUARDAR MI NÚMERO</button></div>
+  <div class="box">
+    <div class="badge her">PANEL DE CONTACTO // KATHE</div>
+    <h3 class="mtitle" style="margin-bottom:8px;">ENVIAR MISIÓN A CRISTHIAN</h3>
+    <p class="mdesc">Llena los datos y dale al botón. Se copiará el mensaje con el enlace mágico para que solo lo pegues en el WhatsApp de Cristhian:</p>
+    <input type="text" id="newTitle" class="inp" placeholder="Título (Ej: Operación Helado)">
+    <input type="text" id="newDesc" class="inp" placeholder="Descripción (Ej: Traer helado de chocolate)">
+    <input type="number" id="newReward" class="inp" placeholder="Recompensa en $ (Ej: 250)">
+    <button class="btn pink" style="width:100%;padding:14px;" onclick="sendMission()">📋 COPIAR MISIÓN PARA WHATSAPP</button>
+    <textarea id="copyBox" class="inp" rows="5" style="display:none;margin-top:12px;font-size:0.8rem;" readonly></textarea>
+  </div>
 </div>
-<div id="overlay" class="overlay"><div style="color:var(--cyan);font-weight:800;letter-spacing:2px;" id="ovTag">NUEVA MISIÓN</div><div class="bigtxt" id="ovTitle">TÍTULO</div><p id="ovDesc" style="max-width:320px;margin-bottom:16px;"></p><div id="ovRew" style="font-family:'Anton';font-size:2rem;color:var(--green);margin-bottom:24px;">+$200</div><button class="btn" style="padding:14px 32px;font-size:1.1rem;" onclick="document.getElementById('overlay').style.display='none'">ACEPTAR</button></div>
+
+<div id="overlay" class="overlay">
+  <div style="color:var(--cyan);font-weight:800;letter-spacing:2px;" id="ovTag">NUEVA MISIÓN</div>
+  <div class="bigtxt" id="ovTitle">TÍTULO</div>
+  <p id="ovDesc" style="max-width:320px;margin-bottom:16px;"></p>
+  <div id="ovRew" style="font-family:'Anton';font-size:2rem;color:var(--green);margin-bottom:24px;">+$200</div>
+  <button class="btn" style="padding:14px 32px;font-size:1.1rem;" onclick="document.getElementById('overlay').style.display='none'">ACEPTAR</button>
+</div>
 <script>
 const baseM=[
   {id:1,tag:"ENCARGO DE KATHE",title:"SUMINISTROS DE EMERGENCIA",desc:"Conseguir el snack o bebida favorita de Kathe y entregarlo.",reward:150,custom:false},
@@ -66,13 +105,10 @@ const premios=[
 ];
 let cash=parseInt(localStorage.getItem('vc_cash'))||500;
 let missions=JSON.parse(localStorage.getItem('vc_mis'))||baseM;
-let phone=localStorage.getItem('vc_phone')||"";
-document.getElementById('phoneInp').value=phone;
-function savePhone(){const v=document.getElementById('phoneInp').value.trim();if(v){phone=v;localStorage.setItem('vc_phone',v);alert("¡Número guardado!");}}
+
 function checkUrl(){
   const p=new URLSearchParams(window.location.search);
-  const t=p.get('t'),d=p.get('d'),r=parseInt(p.get('r')),ph=p.get('p');
-  if(ph){phone=ph;localStorage.setItem('vc_phone',ph);}
+  const t=p.get('t'),d=p.get('d'),r=parseInt(p.get('r'));
   if(t&&d&&r){
     const q={id:Date.now(),tag:"🔴 MISIÓN DE KATHE",title:t.toUpperCase(),desc:d,reward:r,custom:true};
     missions.unshift(q);save();
@@ -94,21 +130,30 @@ function buy(id){
   const p=premios.find(x=>x.id===id);
   if(cash>=p.cost){
     cash-=p.cost;save();
-    const txt=encodeURIComponent(`🌴 *VICE LOVE APP* 🌴\n¡Hola Kathe! Soy Cristhian y canjeé:\n💎 *${p.title}*\n💰 Costo: $${p.cost}`);
-    const base="https:"+"https://whatsapp.com?";
-    window.location.href = phone ? base+"phone="+phone+"&text="+txt : base+"text="+txt;
+    const txt=`🌴 *VICE LOVE APP* 🌴\n¡Hola Kathe! Soy Cristhian y canjeé:\n💎 *${p.title}*\n💰 Costo: $${p.cost}`;
+    if(navigator.clipboard){navigator.clipboard.writeText(txt);}
+    showOv("PREMIO CANJEADO",p.title,"Comprobante copiado. ¡Pégalo en el WhatsApp de Kathe para reclamarlo!","-$"+p.cost);
   }
 }
 function sendMission(){
   const t=document.getElementById('newTitle').value.trim(),d=document.getElementById('newDesc').value.trim(),r=document.getElementById('newReward').value.trim();
-  if(!t||!d||!r){alert("Por favor llena los 3 campos de la misión.");return;}
-  const url=`${window.location.origin}${window.location.pathname}?t=${encodeURIComponent(t)}&d=${encodeURIComponent(d)}&r=${encodeURIComponent(r)}${phone?'&p='+encodeURIComponent(phone):''}`;
-  const msg=encodeURIComponent(`🌴 *NUEVA MISIÓN DE KATHE* 🌴\n\n🎯 *${t.toUpperCase()}*\n📋 ${d}\n💵 Recompensa: *$${r}*\n\n👇 *Cristhian, toca el enlace para aceptarla:*\n${url}`);
-  const base="https:"+"https://whatsapp.com";
-  window.location.href = base + msg;
+  if(!t||!d||!r){alert("Llena los 3 campos de la misión.");return;}
+  const url=`${window.location.origin}${window.location.pathname}?t=${encodeURIComponent(t)}&d=${encodeURIComponent(d)}&r=${encodeURIComponent(r)}`;
+  const msg=`🌴 *NUEVA MISIÓN DE KATHE* 🌴\n\n🎯 *${t.toUpperCase()}*\n📋 ${d}\n💵 Recompensa: *$${r}*\n\n👇 *Cristhian, toca el enlace para aceptarla:*\n${url}`;
+  const box=document.getElementById('copyBox');
+  box.style.display='block';
+  box.value=msg;
+  box.select();
+  if(navigator.clipboard){navigator.clipboard.writeText(msg);}
+  alert("✅ ¡Misión copiada! Ahora ve al WhatsApp de Cristhian y dale a PEGAR.");
 }
 function showOv(tag,title,desc,rew){document.getElementById('ovTag').innerText=tag;document.getElementById('ovTitle').innerText=title;document.getElementById('ovDesc').innerText=desc;document.getElementById('ovRew').innerText=rew;document.getElementById('overlay').style.display='flex';}
-function goTab(id,b){document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.tbtn').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');b.classList.add('active');}
+function goTab(id,bId){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tbtn').forEach(x=>x.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById(bId).classList.add('active');
+}
 checkUrl();render();
 </script>
 </body>
